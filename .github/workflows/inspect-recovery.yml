@@ -1,0 +1,19 @@
+name: Inspect recovered source archive
+on:
+  push:
+    branches: [recovery-v3]
+    paths:
+      - .github/workflows/inspect-recovery.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List source archive
+        run: |
+          echo "ARCHIVE CONTENTS"
+          tar -tJf .bootstrap/prospect-engine.tar.xz | head -n 160
+          echo "ARCHIVE SIZE"
+          ls -lh .bootstrap/prospect-engine.tar.xz
